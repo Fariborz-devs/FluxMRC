@@ -1,25 +1,6 @@
 # FluxMRC
 Offline MRC PDF Compressor with on-device OCR, PDF/A-1b &amp; Adaptive AI — by Fariborz Developer
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FluxMRC — Offline MRC PDF Compressor &amp; OCR by Fariborz Developer</title>
-  <meta name="description" content="Shrink 1 GB PDFs to under 100 MB 100% offline on Android using Mixed Raster Content (MRC), on-device OCR, PDF/A-1b, and Adaptive AI." />
-  <style>
-    :root {
-      --bg: #070b12;
-      --glass: rgba(20, 28, 42, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --crimson: #e11d48;
-      --cyan: #22d3ee;
-      --blue: #3b82f6;
-      --green: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
