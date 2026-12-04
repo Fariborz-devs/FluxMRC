@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FluxMRC — Offline MRC PDF Compressor &amp; OCR by Fariborz Developer</title>
+  <title>FluxMRC v1.0 — Offline MRC PDF Compressor &amp; OCR by Fariborz Developer</title>
   <meta name="description" content="Shrink 1 GB PDFs to under 100 MB 100% offline on Android using Mixed Raster Content (MRC), on-device OCR, PDF/A-1b, and Adaptive AI." />
   <style>
     :root {
@@ -86,25 +86,47 @@
     .feat h3 { font-size: 1.02rem; margin-bottom: 6px; color: #fff; }
     .feat p { font-size: 0.88rem; color: var(--muted); }
     .roadmap { padding: 24px; margin-top: 22px; }
+    .roadmap-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; color: var(--green);
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .stats-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+      margin-top: 12px; font-size: 0.95rem;
+    }
+    .stats-row strong { color: var(--cyan); font-size: 1.1rem; }
     .bar-bg {
-      height: 12px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 12px 0;
+      height: 14px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 10px 0 8px;
+      border: 1px solid rgba(255,255,255,0.08);
     }
     .bar-fill {
-      width: 10%; height: 100%; border-radius: 999px;
+      width: 0%; height: 100%; border-radius: 999px; transition: width 0.8s ease;
       background: linear-gradient(90deg, var(--crimson), var(--cyan));
     }
-    .donate-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+    .breakdown { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+    .donate-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
     .wallet {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+    }
+    .wallet-info { overflow: hidden; text-overflow: ellipsis; }
+    .wallet-addr {
+      display: block; color: var(--muted); font-family: monospace; font-size: 0.76rem;
+      word-break: break-all; margin-top: 2px;
     }
     .copy-btn {
-      background: rgba(34,211,238,0.16); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35);
+      flex-shrink: 0; background: rgba(34,211,238,0.16); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35);
       padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.78rem;
     }
     footer { margin-top: 32px; padding: 22px; text-align: center; font-size: 0.86rem; color: var(--muted); }
-    footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 8px; display: inline-block; }
   </style>
 </head>
 <body>
@@ -121,11 +143,11 @@
         </svg>
         <span>FluxMRC</span>
       </div>
-      <a class="nav-btn" href="https://github.com/Fariborz-devs/FluxMRC/releases/latest">Download APK</a>
+      <a class="nav-btn" href="https://github.com/Fariborz-devs/FluxMRC/releases/latest">Download v1.0</a>
     </nav>
 
     <section class="glass hero">
-      <div class="pill">100% Offline MRC Engine • Android</div>
+      <div class="pill">v1.0 • 100% Offline MRC Engine • Android</div>
       <h1>Shrink 1 GB PDFs to &lt;100 MB.<br/>Zero Quality Loss.</h1>
       <p class="subtitle">
         Mixed Raster Content (MRC) 3-layer compression, on-device ML Kit OCR, PDF/A-1b archival export,
@@ -180,39 +202,163 @@
     </div>
 
     <section class="glass roadmap">
-      <h2 style="font-size:1.15rem;margin-bottom:6px;">Next Milestone: v2.5 Built-in PDF Reader &amp; Editor</h2>
-      <p style="font-size:0.88rem;color:var(--muted);">
-        FluxMRC is 100% free with no paywalls. Community support helps fund the built-in PDF reader &amp; annotation update.
+      <div class="roadmap-head">
+        <h2 style="font-size:1.15rem;">Next Major Update: v2.0 Built-in PDF Reader &amp; Editor</h2>
+        <span class="live-badge"><span class="dot"></span> Live On-Chain Tracker</span>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">
+        Current release: <strong>v1.0</strong> (free bug-fix patches like <strong>v1.1</strong> always ship regardless of donations).
+        Major feature releases (<strong>v2.0</strong> &amp; future <strong>v3.0</strong>) are unlocked transparently by community funding.
       </p>
-      <div class="bar-bg"><div class="bar-fill"></div></div>
+      <div class="stats-row">
+        <span>Total Raised: <strong id="raisedUsd">Checking blockchain...</strong> / $200.00 Goal</span>
+        <strong id="raisedPct">0.0%</strong>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+      <div class="breakdown" id="breakdownText">Fetching live verified deposits from TON, Bitcoin &amp; BSC...</div>
+
       <div class="donate-row">
         <div class="wallet">
-          <div><strong>TON Wallet:</strong> <span id="tonAddr">****...****</span></div>
-          <button class="copy-btn" onclick="copyText('tonAddr')">Copy</button>
+          <div class="wallet-info">
+            <strong>TON</strong>
+            <span class="wallet-addr" id="tonAddr">UQD3J4dbhlcAkA5JHcJvVswzOZ0NpFc0n_md9bfqSCP8rEEb</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('tonAddr', this)">Copy</button>
         </div>
         <div class="wallet">
-          <div><strong>USDT (TRC20):</strong> <span id="usdtAddr">****...****</span></div>
-          <button class="copy-btn" onclick="copyText('usdtAddr')">Copy</button>
+          <div class="wallet-info">
+            <strong>Bitcoin (BTC)</strong>
+            <span class="wallet-addr" id="btcAddr">bc1qa4fuv3yf7sndfnjldyu29njqrs2ktxalat0xn4</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('btcAddr', this)">Copy</button>
+        </div>
+        <div class="wallet">
+          <div class="wallet-info">
+            <strong>BSC (BEP20 / USDT)</strong>
+            <span class="wallet-addr" id="bscAddr">0xBaAD24a122cFEDE60540672bD16b3c07D4125eC9</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('bscAddr', this)">Copy</button>
         </div>
       </div>
     </section>
 
     <footer class="glass" id="privacy">
       <p><strong>Privacy Policy:</strong> FluxMRC processes all PDFs, images, and OCR 100% locally on your device. No files are uploaded unless you explicitly choose Online AI features.</p>
-      <p style="margin-top:10px;">
+      <p style="margin-top:12px;">
         Developed by <strong>Fariborz Developer</strong> •
-        <a href="mailto:fariborz.devs@gmail.com">fariborz.devs@gmail.com</a> •
-        <a href="https://t.me/YOUR_TELEGRAM_ID">Telegram</a> •
+        <a href="mailto:fariborz.devs@gmail.com">Email</a> •
+        <a href="https://t.me/Fariborz_devs">Support (@Fariborz_devs)</a> •
+        <a href="https://t.me/Fariborz_Devs_Official">Telegram Channel</a> •
         <a href="https://github.com/Fariborz-devs/FluxMRC">GitHub</a>
       </p>
     </footer>
   </div>
+
   <script>
-    function copyText(id) {
+    const GOAL_USD = 200;
+    const WALLETS = {
+      ton: "UQD3J4dbhlcAkA5JHcJvVswzOZ0NpFc0n_md9bfqSCP8rEEb",
+      btc: "bc1qa4fuv3yf7sndfnjldyu29njqrs2ktxalat0xn4",
+      bsc: "0xBaAD24a122cFEDE60540672bD16b3c07D4125eC9"
+    };
+
+    function copyText(id, btn) {
       const val = document.getElementById(id).innerText;
       navigator.clipboard?.writeText(val);
-      alert("Copied: " + val);
+      const orig = btn.innerText;
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = orig, 1800);
     }
+
+    async function fetchJson(url, opts) {
+      const r = await fetch(url, opts);
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+
+    async function getSpotPrice(pair) {
+      try {
+        const d = await fetchJson(`https://api.coinbase.com/v2/prices/${pair}-USD/spot`);
+        return parseFloat(d?.data?.amount || "0") || 0;
+      } catch { return 0; }
+    }
+
+    async function getBtcUsd() {
+      try {
+        const [addr, price] = await Promise.all([
+          fetchJson(`https://mempool.space/api/address/${WALLETS.btc}`),
+          getSpotPrice("BTC")
+        ]);
+        const sats = (addr?.chain_stats?.funded_txo_sum || 0) + (addr?.mempool_stats?.funded_txo_sum || 0);
+        return (sats / 1e8) * price;
+      } catch { return 0; }
+    }
+
+    async function getTonUsd() {
+      try {
+        const [acc, rate, events] = await Promise.all([
+          fetchJson(`https://tonapi.io/v2/accounts/${WALLETS.ton}`),
+          fetchJson(`https://tonapi.io/v2/rates?tokens=ton&currencies=usd`),
+          fetchJson(`https://tonapi.io/v2/accounts/${WALLETS.ton}/events?limit=100`)
+        ]);
+        const rawAddr = acc?.address;
+        const tonPrice = rate?.rates?.TON?.prices?.USD || 0;
+        let tonTotal = 0, usdtTotal = 0;
+        for (const ev of (events?.events || [])) {
+          for (const act of (ev?.actions || [])) {
+            if (act.type === "TonTransfer" && act.TonTransfer?.recipient?.address === rawAddr) {
+              tonTotal += Number(act.TonTransfer.amount || 0) / 1e9;
+            }
+            if (act.type === "JettonTransfer" && act.JettonTransfer?.recipient?.address === rawAddr) {
+              const sym = (act.JettonTransfer?.jetton?.symbol || "").toUpperCase();
+              const dec = Number(act.JettonTransfer?.jetton?.decimals || 6);
+              if (sym.includes("USD")) usdtTotal += Number(act.JettonTransfer.amount || 0) / Math.pow(10, dec);
+            }
+          }
+        }
+        return (tonTotal * tonPrice) + usdtTotal;
+      } catch { return 0; }
+    }
+
+    async function bscRpcCall(method, params) {
+      const res = await fetchJson("https://bsc.publicnode.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+      });
+      return res?.result || "0x0";
+    }
+
+    async function getBscUsd() {
+      try {
+        const padded = "0x70a08231" + "000000000000000000000000" + WALLETS.bsc.slice(2).toLowerCase();
+        const usdtContract = "0x55d398326f99059fF775485246999027B3197955";
+        const usdcContract = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
+        const [bnbHex, usdtHex, usdcHex, bnbPrice] = await Promise.all([
+          bscRpcCall("eth_getBalance", [WALLETS.bsc, "latest"]),
+          bscRpcCall("eth_call", [{ to: usdtContract, data: padded }, "latest"]),
+          bscRpcCall("eth_call", [{ to: usdcContract, data: padded }, "latest"]),
+          getSpotPrice("BNB")
+        ]);
+        const bnb = Number(BigInt(bnbHex)) / 1e18;
+        const usdt = Number(BigInt(usdtHex)) / 1e18;
+        const usdc = Number(BigInt(usdcHex)) / 1e18;
+        return (bnb * bnbPrice) + usdt + usdc;
+      } catch { return 0; }
+    }
+
+    async function loadLiveDonations() {
+      const [tonUsd, btcUsd, bscUsd] = await Promise.all([getTonUsd(), getBtcUsd(), getBscUsd()]);
+      const total = tonUsd + btcUsd + bscUsd;
+      const pct = Math.min(100, (total / GOAL_USD) * 100);
+      document.getElementById("raisedUsd").innerText = `$${total.toFixed(2)}`;
+      document.getElementById("raisedPct").innerText = `${pct.toFixed(1)}%`;
+      document.getElementById("progressBar").style.width = total > 0 ? `${Math.max(pct, 2)}%` : "0%";
+      document.getElementById("breakdownText").innerText =
+        `Verified Deposits • TON: $${tonUsd.toFixed(2)} • BTC: $${btcUsd.toFixed(2)} • BSC: $${bscUsd.toFixed(2)}`;
+    }
+
+    loadLiveDonations();
   </script>
 </body>
 </html>
