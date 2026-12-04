@@ -1,4 +1,7 @@
-<meta name="google-site-verification" content="Gs8Uq8FICNY2wt7g1fbJWpi9K99xuQMdmPFUZtz7Hb4" />
+<head>
+  <meta name="google-site-verification" content="Gs8Uq8FICNY2wt7g1fbJWpi9K99xuQMdmPFUZtz7Hb4" />
+</head>
+</body>
 <p align="center">
   <img src="./assets/download%20(2).jpeg" alt="FluxMRC Banner" width="100%" />
 </p>
